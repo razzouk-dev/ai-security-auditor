@@ -1,0 +1,8 @@
+# No external Python packages required - only the standard library.
+# System requirement: Nmap must be installed to scan real targets
+# (not required for demo mode with sample data).
+#
+# Install Nmap:
+#   Linux:   sudo apt install nmap
+#   macOS:   brew install nmap
+#   Windows: https://nmap.org/download.html

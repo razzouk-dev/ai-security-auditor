@@ -1,0 +1,98 @@
+{
+  "21": {
+    "service": "FTP",
+    "risk": "high",
+    "reason": "FTP transmits credentials and data in plain text. Anyone monitoring the network traffic can read the password.",
+    "recommendation": "Disable FTP if not needed. If file transfer is required, use SFTP (port 22) or FTPS instead."
+  },
+  "23": {
+    "service": "Telnet",
+    "risk": "critical",
+    "reason": "Telnet sends everything, including the login password, without any encryption.",
+    "recommendation": "Disable Telnet immediately. Use SSH (port 22) for remote administration instead."
+  },
+  "25": {
+    "service": "SMTP",
+    "risk": "medium",
+    "reason": "An open, unauthenticated SMTP relay can be abused to send spam from your server.",
+    "recommendation": "Ensure the mail server requires authentication and is not an open relay."
+  },
+  "53": {
+    "service": "DNS",
+    "risk": "low",
+    "reason": "DNS is normal on a server that should resolve names, but an exposed DNS resolver can be abused in amplification attacks.",
+    "recommendation": "Make sure this DNS server does not act as an open resolver for the whole internet."
+  },
+  "80": {
+    "service": "HTTP",
+    "risk": "medium",
+    "reason": "Traffic is unencrypted. Login forms or cookies sent over HTTP can be intercepted.",
+    "recommendation": "Redirect all traffic to HTTPS (port 443) with a valid TLS certificate."
+  },
+  "110": {
+    "service": "POP3",
+    "risk": "high",
+    "reason": "Classic POP3 sends email credentials and messages in plain text.",
+    "recommendation": "Use POP3S (encrypted) instead, or disable POP3 in favor of IMAP over TLS."
+  },
+  "135": {
+    "service": "MS RPC",
+    "risk": "high",
+    "reason": "Windows RPC endpoint mapper, frequently targeted by worms and lateral movement tools.",
+    "recommendation": "Block this port at the network perimeter. It should never be reachable from the internet."
+  },
+  "139": {
+    "service": "NetBIOS",
+    "risk": "high",
+    "reason": "Legacy Windows file sharing protocol with a long history of exploitable vulnerabilities.",
+    "recommendation": "Disable NetBIOS if not required, and never expose it outside the local network."
+  },
+  "143": {
+    "service": "IMAP",
+    "risk": "medium",
+    "reason": "Unencrypted IMAP exposes email credentials and message content.",
+    "recommendation": "Use IMAPS (port 993) with TLS encryption instead."
+  },
+  "443": {
+    "service": "HTTPS",
+    "risk": "info",
+    "reason": "Encrypted web traffic. This is the expected, secure way to serve a website.",
+    "recommendation": "Verify the TLS certificate is valid, not expired, and uses modern protocols (TLS 1.2+)."
+  },
+  "445": {
+    "service": "SMB",
+    "risk": "critical",
+    "reason": "Windows file sharing protocol. Historically exploited by major worms (e.g. WannaCry, NotPetya).",
+    "recommendation": "Never expose SMB to the internet. Restrict to the internal network only, and keep it patched."
+  },
+  "1433": {
+    "service": "MS SQL Server",
+    "risk": "critical",
+    "reason": "A database port open to the network can allow direct attacks on stored data.",
+    "recommendation": "Restrict access to application servers only via firewall rules. Never expose to the internet."
+  },
+  "3306": {
+    "service": "MySQL",
+    "risk": "critical",
+    "reason": "Database port. If reachable externally, attackers can attempt brute-force login or exploit known CVEs.",
+    "recommendation": "Bind MySQL to localhost or internal network only. Use a firewall to block external access."
+  },
+  "3389": {
+    "service": "RDP",
+    "risk": "critical",
+    "reason": "Remote Desktop Protocol exposed to the internet is one of the most common ransomware entry points.",
+    "recommendation": "Never expose RDP directly. Require a VPN and MFA before RDP is reachable."
+  },
+  "5900": {
+    "service": "VNC",
+    "risk": "high",
+    "reason": "Remote desktop access, often with weak or no authentication by default.",
+    "recommendation": "Disable if unused. If needed, tunnel through SSH/VPN and require a strong password."
+  },
+  "8080": {
+    "service": "HTTP-Alt / Proxy",
+    "risk": "medium",
+    "reason": "Often used for admin panels or proxies. Sometimes left with default credentials.",
+    "recommendation": "Check what is actually running here and whether it needs to be reachable from outside."
+  }
+}
