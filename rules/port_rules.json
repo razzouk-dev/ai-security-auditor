@@ -23,6 +23,12 @@
     "reason": "DNS is normal on a server that should resolve names, but an exposed DNS resolver can be abused in amplification attacks.",
     "recommendation": "Make sure this DNS server does not act as an open resolver for the whole internet."
   },
+  "88": {
+    "service": "Kerberos",
+    "risk": "medium",
+    "reason": "Kerberos handles domain authentication. Expected on a Domain Controller, but a known target for ticket-based attacks (e.g. Kerberoasting, AS-REP roasting) if accounts are weakly configured.",
+    "recommendation": "Never expose to the internet. Internally, enforce strong service-account passwords and monitor for abnormal ticket-request patterns."
+  },
   "80": {
     "service": "HTTP",
     "risk": "medium",
@@ -52,6 +58,12 @@
     "risk": "medium",
     "reason": "Unencrypted IMAP exposes email credentials and message content.",
     "recommendation": "Use IMAPS (port 993) with TLS encryption instead."
+  },
+  "389": {
+    "service": "LDAP",
+    "risk": "high",
+    "reason": "LDAP (Active Directory) often transmits queries and, in legacy configurations, bind credentials without encryption.",
+    "recommendation": "Prefer LDAPS (port 636) or enable LDAP channel binding/signing. Never expose LDAP to the internet."
   },
   "443": {
     "service": "HTTPS",
