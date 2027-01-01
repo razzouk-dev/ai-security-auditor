@@ -20,7 +20,7 @@ def run_nmap_scan(target: str) -> str:
     print(f"[*] Scanning {target} ... (only scan systems you own or have permission to test)")
     try:
         result = subprocess.run(
-            ["nmap", "-F", "-sV", target],
+            ["nmap", "-F", "-sV", "-Pn", target],
             capture_output=True,
             text=True,
             timeout=120,
